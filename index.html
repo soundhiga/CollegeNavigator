@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Smart Navigator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">🏫 College Smart Navigator</h2>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Find Your Way Around Campus</h1>
+      <p>Select your destination or type it manually to get directions instantly.</p>
+
+      <div class="input-box">
+        <select id="dropdown" onchange="updateInput()">
+          <option value="">-- Select Destination --</option>
+          <option>GV Naidu Hall</option>
+          <option>Library</option>
+          <option>Main Office</option>
+          <option>Principal Room</option>
+          <option>COE Office</option>
+          <option>TLC Office</option>
+          <option>Canteen</option>
+          <option>Admission Block</option>
+          <option>Gym</option>
+          <option>Guest Room</option>
+          <option>AI Lab</option>
+          <option>Data Sphere Lab</option>
+          <option>IQ Lab</option>
+          <option>Boys Hostel</option>
+          <option>Girls Hostel</option>
+          <option>Cafe</option>
+          <option>Parking</option>
+          <option>Watchman Room</option>
+        </select>
+
+        <input type="text" id="roomInput" placeholder="Or enter manually..." />
+        <button onclick="goToDirectionPage()">Get Direction</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 College Smart Navigator | Designed by Soundhiga S T</p>
+  </footer>
+
+  <script>
+    function updateInput() {
+      const dropdown = document.getElementById('dropdown');
+      const roomInput = document.getElementById('roomInput');
+      roomInput.value = dropdown.value;
+    }
+
+    function goToDirectionPage() {
+      const room = document.getElementById('roomInput').value.trim();
+      if(room){
+        localStorage.setItem('destination', room);
+        window.location.href = 'direction.html';
+      } else {
+        alert('Please select or enter a destination.');
+      }
+    }
+  </script>
+</body>
+</html>
